@@ -15,24 +15,24 @@
  */
 class Solution {
     public boolean isBalanced(TreeNode root) {
-         return  balanced(root);
+         return  balanced(root).isBal;
     }
-    public boolean balanced(TreeNode root){
-        if(root==null){
-            return true;
-        }
-        boolean left=balanced(root.left);
-        boolean right=balanced(root.right);
-        boolean sb=Math.abs(ht(root.left)-ht(root.right))<=1;
-        return left && right && sb;
+    public balancepair balanced(TreeNode root){
+    if(root==null){
+        return new balancepair();
+    }
+        balancepair lbp=balanced(root.left);
+        balancepair rbp=balanced(root.right);
+        balancepair sbp=new balancepair();
+        sbp.ht=Math.max(lbp.ht,rbp.ht)+1;
+        boolean sb=Math.abs(lbp.ht-rbp.ht)<=1;
+        sbp.isBal=lbp.isBal && rbp.isBal && sb;
+        return sbp;
+    }
+    class balancepair{
+        boolean isBal=true;
+        int ht=-1;
     }
 
-    public int ht(TreeNode root){
-        if(root==null){
-            return -1;
-        }
-        int lh=ht(root.left);
-        int rh=ht(root.right);
-        return Math.max(lh,rh)+1;
-    }
+
 }
